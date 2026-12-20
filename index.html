@@ -35,7 +35,33 @@ button.primary{background:linear-gradient(105deg,#d89a48 0%,#fff0af 49%,#e6b456 
 h2{font-size:clamp(24px,6.6vw,32px);line-height:1.13}
 footer{color:#e1cda8}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
-</style><main id="app"></main><script>
+/* Gilded motion pass */
+#app{perspective:850px;perspective-origin:50% 30%}
+#app button{position:relative;touch-action:manipulation;transition:filter .15s,transform .15s,box-shadow .15s;box-shadow:0 4px 0 #0b1710,0 6px 12px #080f0b52}
+#app button.active,#app button.primary{box-shadow:0 4px 0 #94632c,0 7px 14px #11080566,inset 0 1px 0 #fff2c7af}
+#app button:active{transform:translateY(3px) scale(.98);box-shadow:0 1px 0 #0b1710}
+#app button.primary:active,#app button.active:active{box-shadow:0 1px 0 #94632c}
+#app .card{transform-origin:50% 78%;box-shadow:0 7px 0 #16291e,0 18px 30px #080f0bb0,inset 0 1px 0 #e8c98665}
+#app .card::after{content:"";position:absolute;inset:5px;border:1px solid #f6d5824a;border-radius:18px;pointer-events:none}
+#app .card{position:relative}
+#app input:focus{box-shadow:0 0 0 3px #f6d58242}
+.afterhours-burst{position:fixed;z-index:10;pointer-events:none;width:0;height:0}
+.afterhours-spark{position:absolute;display:block;color:#ffdc95;font:800 13px/1 system-ui;text-shadow:0 0 9px #ea9c54;will-change:transform,opacity}
+.afterhours-spark:nth-child(2n){color:#fff3be}
+.afterhours-spark:nth-child(3n){color:#ffaaa6}
+@media (prefers-reduced-motion:reduce){#app button{transition:none}#app button:active{transform:none}.afterhours-burst{display:none}}
+.gold-clock{display:flex;align-items:center;gap:12px;padding:8px 10px;margin:12px 0 3px;border:1px solid #977545;border-radius:16px;background:#1a2e22;--time-bar:360deg}
+.gold-clock-ring{width:53px;height:53px;flex:0 0 53px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f6d582 var(--time-bar),#415040 0);color:#fff3d4;font:800 21px/1 system-ui;font-variant-numeric:tabular-nums}
+.gold-clock-ring span{display:grid;place-items:center;width:45px;height:45px;border-radius:50%;background:#16291e}
+.gold-clock-copy{flex:1;min-width:0}
+.gold-clock-copy strong{display:block;color:#f6d582;font-size:10px;letter-spacing:.07em}
+.gold-clock-copy span{display:block;color:#fff4db;font-size:11px;line-height:1.2}
+#app .gold-clock-toggle{min-width:54px;width:auto;padding:8px;font-size:11px;min-height:44px;margin:0}
+.gold-clock.clock-urgent{border-color:#fda581}
+.gold-clock.clock-urgent .gold-clock-ring{background:conic-gradient(#ffa389 var(--time-bar),#533d34 0)}
+.clock-menu{color:#fff3d4;border-color:#947344;font-size:13px;margin:9px 0}
+.gold-clock.clock-ended{border-color:#f6d582;background:#43321b;box-shadow:0 0 18px #f6d58239}
+@media (prefers-reduced-motion:no-preference){.gold-clock.clock-ended{animation:clock-pop .36s ease-out}@keyframes clock-pop{0%,100%{transform:none}40%{transform:scale(1.045);box-shadow:0 0 28px #f6d58280}}}</style><main id="app"></main><script>
 let sfxMuted=false,sfxContext=null,sfxBus=null;
 try{sfxMuted=localStorage.getItem('afterhours-muted')==='1'}catch{}
 function sfxPlay(cue){
@@ -62,7 +88,13 @@ function sfxPlay(cue){
       g.gain.exponentialRampToValueAtTime(.0001,at+duration);
       o.connect(g);g.connect(sfxBus);o.start(at);o.stop(at+duration+.01);
     }
-    if(cue==='start'){
+    if(cue==='clock-tick'||cue==='clock-fast'){
+      const urgent=cue==='clock-fast';
+      note(urgent?1700:1230,urgent?920:780,0,.065,'triangle',urgent?.24:.15);
+      if(!urgent)note(800,600,.09,.055,'sine',.10);
+    }else if(cue==='clock-end'){
+      note(175,46,0,.24,'sine',.49);note(1270,280,0,.18,'triangle',.27);[.13,.26].forEach((delay,i)=>note(880-i*160,430-i*70,delay,.18,'triangle',.19));
+    }else if(cue==='start'){
       [262,330,392,523,659,784].forEach((hz,i)=>note(hz,hz,i*.085,.15,'triangle',.24));
       [523,659,784].forEach(hz=>note(hz,hz,.51,.47,'sawtooth',.09));
       note(140,46,0,.26,'sine',.42);note(130,53,.51,.33,'sine',.40);
@@ -99,4 +131,122 @@ document.addEventListener('click',e=>{
 },true);
 const Q=[[
 ['Wat maakt iemand direct aantrekkelijk?','What makes someone instantly attractive?'],['Wat is jouw grootste green flag?','What is your biggest green flag?'],['Wat verwacht niemand van jou?','What would nobody expect about you?'],['Wat is je ideale eerste date?','What is your ideal first date?'],['Wanneer voel jij je echt op je gemak?','When do you feel truly comfortable?'],['Wat is je meest gênante flirtmoment?','What is your most embarrassing flirting moment?']],[['Op welk type val je altijd?','What is your usual type?'],['Heb je ooit een geheime crush op een vriend gehad?','Have you ever had a secret crush on a friend?'],['Wat vind je onverwacht sexy?','What do you find unexpectedly sexy?'],['Wat is jouw grootste afknapper?','What is your biggest turn-off?'],['Wat is je meest memorabele kus?','What is your most memorable kiss?'],['Hoe laat je merken dat je iemand leuk vindt?','How do you show someone you like them?']],[['Wat is jouw grootste turn-on?','What is your biggest turn-on?'],['Wat is het meest gewaagde bericht dat je ooit stuurde?','What is the boldest text you ever sent?'],['Oogcontact of aanraking? Waarom?','Eye contact or touch? Why?'],['Heb je ooit gevoelens voor iemand verborgen?','Have you ever hidden feelings for someone?'],['Wat zorgt bij jou voor onmiddellijke spanning?','What creates instant chemistry for you?'],['Wat zou je graag durven vragen op een date?','What do you wish you dared to ask on a date?']],[['Wat is jouw meest onverwachte romantische fantasie?','What is your most unexpected romantic fantasy?'],['Heb je ooit iemand gekust terwijl je een ander leuk vond?','Have you ever kissed someone while liking someone else?'],['Wat is iets spannends dat je graag met een partner zou bespreken?','What exciting thing would you like to discuss with a partner?'],['Welke aantrekkingskracht heeft je ooit verrast?','What attraction has ever surprised you?'],['Wat is je meest impulsieve romantische beslissing?','What is your most impulsive romantic decision?'],['Welke grens vind jij belangrijk in intimiteit?','What boundary matters to you in intimacy?']],[['Heb je ooit iemand aan het lijntje gehouden?','Have you ever led someone on?'],['Welke romantische ervaring heb je nooit losgelaten?','What romantic experience have you never let go of?'],['Met wie zou je opnieuw contact zoeken zonder ego?','Who would you reconnect with without ego?'],['Welke waarheid over je liefdesleven vind je moeilijk?','What truth about your love life is hard to admit?'],['Wat zou je nooit op een eerste date vertellen?','What would you never tell on a first date?'],['Welke fout blijf je maken in relaties?','What mistake do you keep making in relationships?']]];
-const V=[['Wie organiseert de beste after?','Who hosts the best after?'],['Wie heeft de meeste charme?','Who has the most charm?'],['Wie flirt het subtielst?','Who flirts most subtly?'],['Wie is het meest mysterieus?','Who is the most mysterious?'],['Wie geeft het eerlijkste relatieadvies?','Who gives the most honest relationship advice?']];const levels=['CHEMISTRY','FLIRTY','SPICY','HOT','NO FILTER'],colors=['#dfff55','#b9ed91','#ffb35a','#ff496b','#bd9aff'],modes=['Individual','Group','Pass it','Secret vote'];let counts={},pen=null;const penalties=[[ ["Vertel een gênant feitje.","Share an embarrassing fact."],["Doe je slechtste dansmove.","Show your worst dance move."] ],[["Geef een compliment.","Give a compliment."],["Verzin een openingszin.","Invent a pickup line."]],[["Vertel een gênant dateverhaal.","Share an awkward dating story."],["Doe je beste flirtpoging zonder aanraking.","Show your best flirting skills without touching."]],[["Beschrijf je ideale romantische nacht.","Describe your ideal romantic night."],["Doe je beste verleidelijke blik.","Show your best seductive look."]],[["Beken een onschuldige leugen.","Confess a harmless lie."],["Geef jezelf een datingreview.","Give yourself a dating review."]]];function skip(){let i=round%players.length;if(mode===1||mode===3||(counts[i]||0)>=2){next();return}counts[i]=(counts[i]||0)+1;pen=penalties[level][Math.floor(Math.random()*2)];render()}let lang=0,mode=0,level=2,players=['Speler 1','Speler 2'],round=0,deck=[],votes=[],revealed=false,playing=false;const app=document.querySelector('#app'),tr=(a,b)=>lang?b:a,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}function start(){if(players.length<2)return;deck=shuffle(mode===3?V:Q[level]);round=0;counts={};pen=null;votes=[];revealed=false;playing=true;render()}function next(){pen=null;round++;votes=[];revealed=false;render()}function toggleLanguage(){lang=1-lang;document.documentElement.lang=lang?"en":"nl";render()}function render(){document.body.style.setProperty('--accent',colors[level]);let h=`<div class="top"><strong>TA. / 18+</strong><button onclick="toggleLanguage()">${lang?'EN':'NL'}</button><button type="button" class="sfx-toggle" onclick="toggleSfx()" aria-pressed="${!sfxMuted}">${sfxMuted?tr("Geluid uit","Sound off"):tr("Geluid aan","Sound on")}</button></div>`;if(!playing){h+=`<h1>THE<br><strong>AFTERHOURS.</strong></h1><p>GOOD NIGHTS. BAD QUESTIONS.</p><label>GAME MODE</label><div class="grid">${modes.map((m,i)=>`<button class="${mode===i?'active':''}" onclick="mode=${i};render()">${m}</button>`).join('')}</div><label>INTENSITY</label>${levels.map((l,i)=>`<button class="${level===i?'active':''}" onclick="level=${i};render()">0${i+1} / ${l}</button>`).join('')}<label>${tr('SPELERS (komma’s)','PLAYERS (commas)')}</label><input id="names" value="${esc(players.join(', '))}" oninput="players=this.value.split(',').map(s=>s.trim()).filter(Boolean)"><button class="primary" onclick="start()" data-sfx="start">START THE AFTER</button>`}else if(pen){h+=`<div class="card"><strong>PENALTY ${counts[round%players.length]}/2 · ${esc(players[round%players.length])}</strong><h2>${pen[lang]}</h2></div><button class="primary" onclick="next()" data-sfx="done">DONE</button><button onclick="next()" data-sfx="decline">${tr("Weigeren","Decline")}</button>`}else if(round>=deck.length){h+=`<h1>AFTER<br>COMPLETE.</h1><button onclick="start()" data-sfx="start">REPLAY</button><button onclick="playing=false;render()">MENU</button>`}else{h+=`<small>${modes[mode]} / ${levels[level]} / ${round+1} of ${deck.length}</small><div class="card">`;if(mode===3){h+=`<h2>${deck[round][lang]}</h2>`;if(votes.length<players.length){h+=`<strong>${esc(players[votes.length])}</strong>`;if(!revealed)h+=`<button onclick="revealed=true;render()">${tr('Ik heb de telefoon','I have the phone')}</button>`;else h+=players.map((p,i)=>`<button onclick="votes.push(${i});revealed=false;render()">${esc(p)}</button>`).join('')+`<button onclick="votes.push(-1);revealed=false;render()">SKIP VOTE</button>`}else{h+=players.map((p,i)=>`<p>${esc(p)}: ${votes.filter(v=>v===i).length}</p>`).join('')}}else{h+=`<strong>${mode===1?tr('IEDEREEN','EVERYONE'):esc(players[round%players.length])+" · "+(counts[round%players.length]||0)+"/2 penalties"}</strong>`;h+=mode===2&&!revealed?`<h2>${tr('Geef de telefoon door','Pass the phone')}</h2><button onclick="revealed=true;render()" data-sfx="reveal">REVEAL</button>`:`<h2>${deck[round][lang]}</h2>`}h+='</div>';if(mode!==3||votes.length===players.length)h+='<button class="primary" onclick="next()" data-sfx="next">NEXT QUESTION</button>';h+='<button onclick="skip()" data-sfx="penalty">SKIP QUESTION</button><button onclick="playing=false;render()">MENU</button>'}app.innerHTML=h+'<footer>NO PRESSURE. NO JUDGEMENT. JUST VIBES.</footer>'}render();</script></html>
+const V=[['Wie organiseert de beste after?','Who hosts the best after?'],['Wie heeft de meeste charme?','Who has the most charm?'],['Wie flirt het subtielst?','Who flirts most subtly?'],['Wie is het meest mysterieus?','Who is the most mysterious?'],['Wie geeft het eerlijkste relatieadvies?','Who gives the most honest relationship advice?']];const levels=['CHEMISTRY','FLIRTY','SPICY','HOT','NO FILTER'],colors=['#dfff55','#b9ed91','#ffb35a','#ff496b','#bd9aff'],modes=['Individual','Group','Pass it','Secret vote'];let counts={},pen=null;const penalties=[[ ["Vertel een gênant feitje.","Share an embarrassing fact."],["Doe je slechtste dansmove.","Show your worst dance move."] ],[["Geef een compliment.","Give a compliment."],["Verzin een openingszin.","Invent a pickup line."]],[["Vertel een gênant dateverhaal.","Share an awkward dating story."],["Doe je beste flirtpoging zonder aanraking.","Show your best flirting skills without touching."]],[["Beschrijf je ideale romantische nacht.","Describe your ideal romantic night."],["Doe je beste verleidelijke blik.","Show your best seductive look."]],[["Beken een onschuldige leugen.","Confess a harmless lie."],["Geef jezelf een datingreview.","Give yourself a dating review."]]];function skip(){let i=round%players.length;if(mode===1||mode===3||(counts[i]||0)>=2){next();return}counts[i]=(counts[i]||0)+1;pen=penalties[level][Math.floor(Math.random()*2)];render()}let lang=0,mode=0,level=2,players=['Speler 1','Speler 2'],round=0,deck=[],votes=[],revealed=false,playing=false;const app=document.querySelector('#app'),tr=(a,b)=>lang?b:a,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}function start(){if(players.length<2)return;clockReset();deck=shuffle(mode===3?V:Q[level]);round=0;counts={};pen=null;votes=[];revealed=false;playing=true;render()}function next(){pen=null;round++;votes=[];revealed=false;render()}function toggleLanguage(){lang=1-lang;document.documentElement.lang=lang?"en":"nl";render()}/* The golden hourglass: no automatic penalty when time is up. */
+let clockEnabled=true,clockRound=-1,clockDeadline=0,clockLeft=30000,clockPaused=false,clockExpired=false,clockLast=-1,clockJob=null,clockFastAt=0;
+try{clockEnabled=localStorage.getItem('afterhours-clock')!=='0'}catch{}
+function clockReset(){
+  clearInterval(clockJob);clockJob=null;clockRound=-1;clockDeadline=0;
+  clockLeft=30000;clockPaused=false;clockExpired=false;clockLast=-1;clockFastAt=0;
+}
+function clockToggleEnabled(){
+  clockEnabled=!clockEnabled;
+  try{localStorage.setItem('afterhours-clock',clockEnabled?'1':'0')}catch{}
+  clockReset();render();
+}
+function clockVisible(){return playing&&!pen&&round<deck.length&&(mode!==2||revealed)&&(mode!==3||votes.length<players.length)}
+function clockMarkup(){
+  return '<section class="gold-clock" aria-label="'+tr('Gouden zandloper','Golden hourglass')+'"><div class="gold-clock-ring" role="timer"><span data-clock-number>30</span></div><div class="gold-clock-copy"><strong>'+tr('GOUDEN ZANDLOPER','GOLDEN HOURGLASS')+'</strong><span data-clock-message aria-live="polite"></span></div><button type="button" class="gold-clock-toggle" onclick="clockTogglePause()">'+tr('Pauze','Pause')+'</button></section>';
+}
+function clockPaint(initial){
+  const box=app.querySelector('.gold-clock');
+  if(!box)return;
+  if(!clockPaused&&!clockExpired)clockLeft=Math.max(0,clockDeadline-performance.now());
+  const second=Math.ceil(clockLeft/1000);
+  const number=box.querySelector('[data-clock-number]');
+  const msg=box.querySelector('[data-clock-message]');
+  const toggle=box.querySelector('.gold-clock-toggle');
+  number.textContent=String(second).padStart(2,'0');
+  box.style.setProperty('--time-bar',Math.round(clockLeft/30000*360)+'deg');
+  box.classList.toggle('clock-urgent',second>0&&second<=5);
+  box.classList.toggle('clock-ended',second===0);
+  if(second===0&&!clockExpired){
+    clockExpired=true;clearInterval(clockJob);clockJob=null;
+    if(!document.hidden)sfxPlay('clock-end');
+  }else if(!initial&&!clockPaused&&!clockExpired&&!document.hidden){
+    const t=performance.now();
+    if(second<=5&&t>=clockFastAt){sfxPlay('clock-fast');clockFastAt=t+120+clockLeft*.054;}
+    else if(second>5&&second!==clockLast){sfxPlay('clock-tick');}
+  }
+  clockLast=second;
+  const message=clockExpired?tr('Tijd is om!','Time’s up!'):clockPaused?tr('Even stil','Paused'):tr('30 seconden op de klok','30 seconds on the clock');
+  if(msg.textContent!==message)msg.textContent=message;
+  toggle.disabled=clockExpired;
+  const label=clockPaused?tr('Verder','Resume'):tr('Pauze','Pause');
+  if(toggle.textContent!==label)toggle.textContent=label;
+}
+function clockBind(){
+  if(!clockEnabled||!clockVisible()){
+    if(!playing||pen||round>=deck.length)clockReset();
+    else{clearInterval(clockJob);clockJob=null;}
+    return;
+  }
+  if(clockRound!==round){clockReset();clockRound=round;clockDeadline=performance.now()+30000;}
+  clockPaint(true);
+  if(!clockPaused&&!clockExpired&&clockJob===null)clockJob=setInterval(clockPaint,90);
+}
+function clockTogglePause(){
+  if(clockExpired)return;
+  if(clockPaused){clockDeadline=performance.now()+clockLeft;clockPaused=false;clockBind();}
+  else{clockLeft=Math.max(0,clockDeadline-performance.now());clockPaused=true;clearInterval(clockJob);clockJob=null;clockPaint(true);}
+}
+function render(){document.body.style.setProperty('--accent',colors[level]);let h=`<div class="top"><strong>TA. / 18+</strong><button onclick="toggleLanguage()">${lang?'EN':'NL'}</button><button type="button" class="sfx-toggle" onclick="toggleSfx()" aria-pressed="${!sfxMuted}">${sfxMuted?tr("Geluid uit","Sound off"):tr("Geluid aan","Sound on")}</button></div>`;if(!playing){h+=`<h1>THE<br><strong>AFTERHOURS.</strong></h1><p>GOOD NIGHTS. BAD QUESTIONS.</p><label>GAME MODE</label><div class="grid">${modes.map((m,i)=>`<button class="${mode===i?'active':''}" onclick="mode=${i};render()">${m}</button>`).join('')}</div><label>INTENSITY</label>${levels.map((l,i)=>`<button class="${level===i?'active':''}" onclick="level=${i};render()">0${i+1} / ${l}</button>`).join('')}<label>${tr('SPELERS (komma’s)','PLAYERS (commas)')}</label><input id="names" value="${esc(players.join(', '))}" oninput="players=this.value.split(',').map(s=>s.trim()).filter(Boolean)"><button class="primary" onclick="start()" data-sfx="start">START THE AFTER</button><button type="button" class="clock-menu" onclick="clockToggleEnabled()" aria-pressed="${clockEnabled}">${clockEnabled?tr("Timer: 30 sec aan","Timer: 30 sec on"):tr("Timer uit","Timer off")}</button>`}else if(pen){h+=`<div class="card"><strong>PENALTY ${counts[round%players.length]}/2 · ${esc(players[round%players.length])}</strong><h2>${pen[lang]}</h2></div><button class="primary" onclick="next()" data-sfx="done">DONE</button><button onclick="next()" data-sfx="decline">${tr("Weigeren","Decline")}</button>`}else if(round>=deck.length){h+=`<h1>AFTER<br>COMPLETE.</h1><button onclick="start()" data-sfx="start">REPLAY</button><button onclick="playing=false;render()">MENU</button>`}else{h+=`<small>${modes[mode]} / ${levels[level]} / ${round+1} of ${deck.length}</small>${clockEnabled&&clockVisible()?clockMarkup():""}<div class="card">`;if(mode===3){h+=`<h2>${deck[round][lang]}</h2>`;if(votes.length<players.length){h+=`<strong>${esc(players[votes.length])}</strong>`;if(!revealed)h+=`<button onclick="revealed=true;render()">${tr('Ik heb de telefoon','I have the phone')}</button>`;else h+=players.map((p,i)=>`<button onclick="votes.push(${i});revealed=false;render()">${esc(p)}</button>`).join('')+`<button onclick="votes.push(-1);revealed=false;render()">SKIP VOTE</button>`}else{h+=players.map((p,i)=>`<p>${esc(p)}: ${votes.filter(v=>v===i).length}</p>`).join('')}}else{h+=`<strong>${mode===1?tr('IEDEREEN','EVERYONE'):esc(players[round%players.length])+" · "+(counts[round%players.length]||0)+"/2 penalties"}</strong>`;h+=mode===2&&!revealed?`<h2>${tr('Geef de telefoon door','Pass the phone')}</h2><button onclick="revealed=true;render()" data-sfx="reveal">REVEAL</button>`:`<h2>${deck[round][lang]}</h2>`}h+='</div>';if(mode!==3||votes.length===players.length)h+='<button class="primary" onclick="next()" data-sfx="next">NEXT QUESTION</button>';h+='<button onclick="skip()" data-sfx="penalty">SKIP QUESTION</button><button onclick="playing=false;render()">MENU</button>'}app.innerHTML=h+'<footer>NO PRESSURE. NO JUDGEMENT. JUST VIBES.</footer>';clockBind()}render();/* Play after the original button handler has rendered the next screen. */
+(()=>{
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame=0,activeEffect=null,lastBurst=null;
+  const motion=(el,keys,options)=>{
+    if(!el||typeof el.animate!=='function')return null;
+    return el.animate(keys,options);
+  };
+  document.addEventListener('click',e=>{
+    const button=e.target.closest?.('#app button');
+    if(!button||button.disabled||reduced.matches)return;
+    const rect=button.getBoundingClientRect();
+    const cx=e.detail?e.clientX:rect.left+rect.width/2;
+    const cy=e.detail?e.clientY:rect.top+rect.height/2;
+    const previousCard=app.querySelector('.card');
+    const cue=button.dataset.sfx||'';
+    const oldAction=button.getAttribute('onclick')||'';
+    const oldLabel=button.textContent;
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{
+      if(reduced.matches)return;
+      lastBurst?.remove();
+      const burst=document.createElement('span');
+      burst.className='afterhours-burst';burst.setAttribute('aria-hidden','true');
+      burst.style.left=cx+'px';burst.style.top=cy+'px';
+      const count=cue==='start'||cue==='reveal'?9:5;
+      for(let i=0;i<count;i++){
+        const p=document.createElement('span');
+        p.className='afterhours-spark';p.textContent=i%3?'✦':'✧';burst.append(p);
+        const angle=i*2*Math.PI/count+.34;
+        const radius=(count===9?49:29)+(i%3)*9;
+        motion(p,[
+          {opacity:0,transform:'translate(-50%,-50%) scale(.3)'},
+          {opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.18},
+          {opacity:0,transform:`translate(calc(-50% + ${Math.cos(angle)*radius}px),calc(-50% + ${Math.sin(angle)*radius}px)) rotate(${(i-3)*34}deg) scale(.45)`}
+        ],{duration:570,easing:'cubic-bezier(.15,.55,.3,1)',fill:'both'});
+      }
+      document.body.append(burst);lastBurst=burst;
+      setTimeout(()=>{burst.remove();if(lastBurst===burst)lastBurst=null},600);
+      const card=app.querySelector('.card');
+      const menu=[...app.querySelectorAll('button')].find(x=>x.textContent===oldLabel);
+      if(activeEffect)activeEffect.cancel();
+      const keyframes=cue==='penalty'&&app.textContent.includes('PENALTY')?[
+        {opacity:.55,transform:'translateZ(-32px) rotateZ(-5deg)'},
+        {opacity:1,transform:'translateZ(9px) rotateZ(4deg)',offset:.43},
+        {transform:'rotateZ(-1.5deg)',offset:.7},
+        {transform:'none'}
+      ]:[
+        {opacity:.45,transform:'translateY(13px) translateZ(-55px) rotateX(-20deg)'},
+        {opacity:1,transform:'translateY(-3px) translateZ(8px) rotateX(3deg)',offset:.72},
+        {opacity:1,transform:'none'}
+      ];
+      if(card&&card!==previousCard) activeEffect=motion(card,keyframes,{duration:460,easing:'cubic-bezier(.17,.8,.24,1)'});
+      else if(oldAction.includes('playing=false'))activeEffect=motion(app.querySelector('h1'),keyframes,{duration:390,easing:'ease-out'});
+      else activeEffect=motion(button.isConnected?button:menu||app.querySelector('.top'),[
+        {transform:'translateY(3px) scale(.95)'},{transform:'translateY(-2px) scale(1.025)'},{transform:'none'}
+      ],{duration:270,easing:'ease-out'});
+    });
+  },true);
+})();
+</script></html>
