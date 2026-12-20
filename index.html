@@ -1,67 +1,73 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>The Afterhours.</title><style>*{box-sizing:border-box}body{background:#0b0b0b;color:#eee;font:16px system-ui;margin:auto;max-width:520px;padding:24px}h1{font-size:48px;line-height:.95;letter-spacing:-3px;margin:32px 0 12px}small,label{color:#aaa;letter-spacing:1px}button,input,select{font:inherit;border:1px solid #444;border-radius:12px;padding:15px;background:#202020;color:white;width:100%;margin:5px 0}button{cursor:pointer}button.active,.primary{background:#dfff55;color:#111;font-weight:800;border-color:#dfff55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{border:1px solid var(--accent,#dfff55);border-radius:24px;padding:24px;min-height:260px;display:flex;flex-direction:column;justify-content:center;margin:20px 0}h2{font-size:30px}strong{color:var(--accent,#dfff55)}.top{display:flex;justify-content:space-between;align-items:center}.top button{width:auto}footer{color:#888;text-align:center;font-size:12px;margin-top:24px}.sfx-toggle{padding:10px 12px;font-size:13px;white-space:nowrap} .top{gap:7px}/* Gilded Christmas edition */
-:root{color-scheme:dark;--xmas-gold:#f6d582;--xmas-cream:#fff3d4;--xmas-red:#8c2635;background:#0c1c15}
-html{min-height:100%;background-color:#0c1c15;background-image:
- radial-gradient(ellipse at 10% 12%,rgba(144,48,55,.62) 0%,transparent 53%),
- radial-gradient(ellipse at 90% 20%,rgba(48,102,71,.75) 0%,transparent 65%)}
-body{background:transparent;color:#fff4db;min-height:100vh;min-height:100svh;padding:clamp(16px,5vw,25px);padding-top:max(clamp(16px,5vw,25px),env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
-#app{background-color:#182a1f;background-image:linear-gradient(155deg,#241a19,#15291e 44%,#1d3524);border:1px solid #b88944;border-radius:26px;padding:clamp(13px,4vw,25px);box-shadow:0 20px 55px #040c08aa,inset 0 0 28px #e6b96a12}
-#app::before{content:"";display:block;width:100%;height:13px;margin:0 auto 8px;pointer-events:none;background:
- radial-gradient(circle at 8% 55%,#fff5b4 0 2px,#e6a544 3px,transparent 7px),
- radial-gradient(circle at 23% 60%,#ffb3a5 0 2px,#e65359 3px,transparent 7px),
- radial-gradient(circle at 38% 55%,#fff5b4 0 2px,#e6a544 3px,transparent 7px),
- radial-gradient(circle at 50% 70%,#fff7c0 0 2px,#f6bd5d 3px,transparent 8px),
- radial-gradient(circle at 62% 55%,#fff5b4 0 2px,#e6a544 3px,transparent 7px),
- radial-gradient(circle at 77% 60%,#ffb3a5 0 2px,#e65359 3px,transparent 7px),
- radial-gradient(circle at 92% 55%,#fff5b4 0 2px,#e6a544 3px,transparent 7px)}
-.top{border-bottom:1px solid #8b693a;padding-bottom:9px}
-.top strong{color:var(--xmas-gold);font-size:13px;font-weight:850;letter-spacing:.08em}
-.top button{color:var(--xmas-cream);background:#263b2b;border-color:#947344;padding:9px 10px;min-height:42px}
-h1{font-size:clamp(30px,8.7vw,54px);line-height:1;letter-spacing:-.055em;margin:28px 0 13px;color:var(--xmas-cream)}
-h1 strong{color:#f6d582;background:linear-gradient(108deg,#dd9c47 0%,#fff0af 45%,#e1ac55 74%,#f8db88 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-h1+p{color:var(--xmas-gold);font-size:12px;letter-spacing:.12em;font-weight:750;margin:0 0 25px}
-h1+p::before{content:"✦  ";color:#f5ae9f}
-h1+p::after{content:"  ✦";color:#f5ae9f}
-label,small{color:#fae3b2;font-weight:750}
-button,input,select{color:#fff3db;background:#284031;border-color:#95764b}
-button{transition:filter .15s,transform .15s;min-height:45px}
-button:active{transform:translateY(1px)}
-button:hover{filter:brightness(1.13)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffe086;outline-offset:2px}
-.grid button{margin:0;min-width:0;padding:12px 4px;overflow-wrap:anywhere}
-.grid{margin:9px 0 14px}
-button.active{background:linear-gradient(110deg,#f9dc89,#d69b49);border-color:#ffe6a2;color:#33200b;font-weight:850}
-button.primary{background:linear-gradient(105deg,#d89a48 0%,#fff0af 49%,#e6b456 100%);border-color:#ffdea0;color:#33200b;font-weight:850;box-shadow:0 5px 18px #eeac5338}
-.card{background-color:#223b29;background-image:linear-gradient(135deg,#47252a,#254632 76%);border:2px solid #c19356;box-shadow:0 10px 24px #100f0780;min-height:220px}
-h2{font-size:clamp(24px,6.6vw,32px);line-height:1.13}
-footer{color:#e1cda8}
-@media (prefers-reduced-motion:reduce){button{transition:none}}
-/* Gilded motion pass */
-#app{perspective:850px;perspective-origin:50% 30%}
-#app button{position:relative;touch-action:manipulation;transition:filter .15s,transform .15s,box-shadow .15s;box-shadow:0 4px 0 #0b1710,0 6px 12px #080f0b52}
-#app button.active,#app button.primary{box-shadow:0 4px 0 #94632c,0 7px 14px #11080566,inset 0 1px 0 #fff2c7af}
-#app button:active{transform:translateY(3px) scale(.98);box-shadow:0 1px 0 #0b1710}
-#app button.primary:active,#app button.active:active{box-shadow:0 1px 0 #94632c}
-#app .card{transform-origin:50% 78%;box-shadow:0 7px 0 #16291e,0 18px 30px #080f0bb0,inset 0 1px 0 #e8c98665}
-#app .card::after{content:"";position:absolute;inset:5px;border:1px solid #f6d5824a;border-radius:18px;pointer-events:none}
-#app .card{position:relative}
-#app input:focus{box-shadow:0 0 0 3px #f6d58242}
-.afterhours-burst{position:fixed;z-index:10;pointer-events:none;width:0;height:0}
-.afterhours-spark{position:absolute;display:block;color:#ffdc95;font:800 13px/1 system-ui;text-shadow:0 0 9px #ea9c54;will-change:transform,opacity}
-.afterhours-spark:nth-child(2n){color:#fff3be}
-.afterhours-spark:nth-child(3n){color:#ffaaa6}
-@media (prefers-reduced-motion:reduce){#app button{transition:none}#app button:active{transform:none}.afterhours-burst{display:none}}
-.gold-clock{display:flex;align-items:center;gap:12px;padding:8px 10px;margin:12px 0 3px;border:1px solid #977545;border-radius:16px;background:#1a2e22;--time-bar:360deg}
-.gold-clock-ring{width:53px;height:53px;flex:0 0 53px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f6d582 var(--time-bar),#415040 0);color:#fff3d4;font:800 21px/1 system-ui;font-variant-numeric:tabular-nums}
-.gold-clock-ring span{display:grid;place-items:center;width:45px;height:45px;border-radius:50%;background:#16291e}
-.gold-clock-copy{flex:1;min-width:0}
-.gold-clock-copy strong{display:block;color:#f6d582;font-size:10px;letter-spacing:.07em}
-.gold-clock-copy span{display:block;color:#fff4db;font-size:11px;line-height:1.2}
-#app .gold-clock-toggle{min-width:54px;width:auto;padding:8px;font-size:11px;min-height:44px;margin:0}
-.gold-clock.clock-urgent{border-color:#fda581}
-.gold-clock.clock-urgent .gold-clock-ring{background:conic-gradient(#ffa389 var(--time-bar),#533d34 0)}
-.clock-menu{color:#fff3d4;border-color:#947344;font-size:13px;margin:9px 0}
-.gold-clock.clock-ended{border-color:#f6d582;background:#43321b;box-shadow:0 0 18px #f6d58239}
-@media (prefers-reduced-motion:no-preference){.gold-clock.clock-ended{animation:clock-pop .36s ease-out}@keyframes clock-pop{0%,100%{transform:none}40%{transform:scale(1.045);box-shadow:0 0 28px #f6d58280}}}.social-hint{margin:4px 0 15px;color:#fae3b2;font-size:13px;line-height:1.45}.social-summary h2{margin-bottom:5px}.social-summary p{margin:7px 0 12px}.social-summary .social-prompt{border-left:3px solid #f6d582;padding:10px 12px;color:#ffebbd;background:#15291e;margin-top:12px}.grid button:nth-last-child(-n+2){border-color:#b88944}.grid button{font-size:clamp(12px,3.8vw,15px)}</style><main id="app"></main><script>
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#151617"><title>The Afterhours.</title><style>:root{color-scheme:dark;--base:#151617;--panel:#202122;--line:#3a3b3d;--ink:#f7f5f2;--muted:#bbb7b2;--hot:#ff8848;--flare:#ffb071;--accent:var(--hot);font-family:Arial,Helvetica,sans-serif;background:var(--base);color:var(--ink)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 50% 0,rgba(255,136,72,.09),transparent 42%),var(--base);padding:0 16px}
+#app{width:min(100%,520px);margin:auto;padding:max(12px,env(safe-area-inset-top)) 0 max(20px,env(safe-area-inset-bottom))}
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand-unit{display:flex;align-items:center;gap:8px;min-width:0;font-size:12px;line-height:1.04;font-weight:800;letter-spacing:-.02em}
+.mark{display:grid;place-items:center;flex:0 0 33px;height:33px;border-radius:8px;background:var(--hot);color:#171410;font-size:15px;letter-spacing:-.1em}
+.brand-actions{display:flex;gap:6px;flex-shrink:0}
+button,input{font:inherit}
+button{color:var(--ink);background:#292a2b;border:1px solid #494849;border-radius:10px;padding:10px 12px;min-height:44px;font-weight:700;cursor:pointer;touch-action:manipulation;transition:transform 150ms cubic-bezier(.22,.75,.22,1),opacity 150ms ease}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--flare);outline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.tiny{min-height:44px;padding:7px 10px;font-size:11px;white-space:nowrap;letter-spacing:.015em;background:transparent}
+.hero{position:relative;overflow:hidden;padding:clamp(18px,5vw,32px);border:1px solid #bd5e2c;border-radius:18px;background:#1f1b18;margin-bottom:19px;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;right:-58px;bottom:-98px;width:244px;height:244px;border-radius:50%;border:1px solid #ff88485f;background:repeating-radial-gradient(circle,#ff88482a 0 1px,transparent 1px 9px);opacity:.73;transform:rotate(-12deg)}
+.overline,.field-label,.tag{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800;line-height:1.2}
+.overline{color:var(--flare);display:block;margin-bottom:7px}
+h1,h2,p{margin:0}
+.hero h1{font-size:clamp(34px,10.5vw,61px);letter-spacing:-.075em;line-height:.96;font-weight:900}
+.hero h1 strong{display:block;color:var(--hot)}
+.hero p{font-size:13px;font-weight:700;line-height:1.3;color:#f1d3bd;margin-top:12px}
+.field-label{color:var(--muted);display:block;margin-bottom:7px}
+.form-stack{display:grid;gap:15px}
+.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.mode-grid button{text-align:left;font-size:13px;padding:10px;white-space:normal;overflow-wrap:anywhere;line-height:1.18}
+.mode-grid button.active,.level-grid button.active,.social-summary button.active{border-color:var(--hot);background:#40291e;color:#ffe1ce;box-shadow:inset 3px 0 var(--hot)}
+.level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.level-grid button{display:grid;place-content:center;gap:2px;min-width:0;font-size:9px;line-height:1.08;padding:5px 2px;text-align:center;overflow-wrap:anywhere}
+.level-grid button span{font-size:14px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.form-bottom{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:end}
+.form-bottom input{min-height:46px;color:var(--ink);width:100%;border:1px solid #494849;border-radius:10px;background:#232425;padding:10px 11px;font-size:16px}
+.form-bottom button{min-height:46px;font-size:11px;padding:8px 9px}
+.social-hint{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.4}
+.primary{display:block;width:100%;background:var(--hot);border-color:var(--hot);color:#181411;font-weight:900}
+.main-cta{min-height:49px;letter-spacing:.04em}
+.screen{perspective:900px}
+.context{margin-bottom:9px;display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:8px;row-gap:5px;align-items:center}
+.context small{font-size:12px;font-weight:700;color:var(--muted)}
+.context>.tag,.card>.tag{color:var(--flare)}
+.card{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:clamp(190px,33vh,272px);border-radius:17px;border:1px solid #525052;border-top:3px solid var(--hot);background:var(--panel);padding:clamp(17px,5vw,27px);overflow-wrap:anywhere}
+.card h2{font-size:clamp(26px,7vw,39px);line-height:1.02;letter-spacing:-.055em;font-weight:850}
+.card p,.card>strong{font-size:14px;line-height:1.36;color:#dedbd7}
+.card .tag{font-size:10px;line-height:1.3}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.actions .primary{grid-column:1/-1}
+.actions .single{grid-column:1/-1}
+.actions button{font-size:13px}
+.penalty-card{background:#2b211d}
+.finish-card{background:#28201b}
+.social-summary{justify-content:flex-start}
+.social-summary button{text-align:left}
+.social-summary .social-prompt{border-left:2px solid var(--hot);padding:8px 10px;background:#332922;border-radius:0 7px 7px 0}
+.vote-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.vote-results{list-style:none;padding:0;margin:0}
+.vote-results li{display:flex;justify-content:space-between;gap:10px;padding:8px 1px;border-bottom:1px solid var(--line);font-size:14px}
+.vote-results b{color:var(--flare)}
+.gold-clock{display:flex;align-items:center;gap:9px;padding:6px 8px;margin-bottom:9px;border:1px solid var(--line);border-radius:11px;background:#212222;--time-bar:360deg}
+.gold-clock-ring{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--hot) var(--time-bar),#4a403a 0);font-weight:800;font-variant-numeric:tabular-nums}
+.gold-clock-ring span{display:grid;place-items:center;width:37px;height:37px;border-radius:50%;background:#212222}
+.gold-clock-copy{min-width:0;flex:1}
+.gold-clock-copy strong{display:block;color:var(--flare);font-size:10px;letter-spacing:.08em}
+.gold-clock-copy span{font-size:11px;color:var(--muted)}
+.gold-clock-toggle{font-size:11px;padding:8px 9px;background:transparent}
+.clock-urgent,.clock-ended{border-color:var(--hot)}
+.clock-ended .gold-clock-copy span{color:var(--flare)}
+footer{color:var(--muted);font-size:10px;letter-spacing:.07em;margin-top:19px;text-align:center}
+@media(min-width:650px){body{padding:0 24px}#app{padding-top:27px}.hero h1{font-size:65px}.mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+.actions-slot button{width:100%}</style><main id="app"></main><script>
 let sfxMuted=false,sfxContext=null,sfxBus=null;
 try{sfxMuted=localStorage.getItem('afterhours-muted')==='1'}catch{}
 function sfxPlay(cue){
@@ -260,63 +266,64 @@ function clockTogglePause(){
   if(clockPaused){clockDeadline=performance.now()+clockLeft;clockPaused=false;clockBind();}
   else{clockLeft=Math.max(0,clockDeadline-performance.now());clockPaused=true;clearInterval(clockJob);clockJob=null;clockPaint(true);}
 }
-function render(){document.body.style.setProperty('--accent',colors[level]);let h=`<div class="top"><strong>TA. / 18+</strong><button onclick="toggleLanguage()">${lang?'EN':'NL'}</button><button type="button" class="sfx-toggle" onclick="toggleSfx()" aria-pressed="${!sfxMuted}">${sfxMuted?tr("Geluid uit","Sound off"):tr("Geluid aan","Sound on")}</button></div>`;if(!playing){h+=`<h1>THE<br><strong>AFTERHOURS.</strong></h1><p>GOOD NIGHTS. BAD QUESTIONS.</p><label>GAME MODE</label><div class="grid">${modes.map((m,i)=>`<button class="${mode===i?'active':''}" onclick="mode=${i};render()">${shownMode(i)}</button>`).join('')}</div>${socialMode()?'<p class="social-hint">'+tr("Om de beurt antwoorden. Passen mag, geen penalty’s. De laatste kaart helpt je iets mee te nemen uit het gesprek.","Take turns answering. Passing is fine, no penalties. The last card helps you take something away from the conversation.")+'</p>':""}<label>INTENSITY</label>${levels.map((l,i)=>`<button class="${level===i?'active':''}" onclick="level=${i};render()">0${i+1} / ${l}</button>`).join('')}<label>${tr('SPELERS (komma’s)','PLAYERS (commas)')}</label><input id="names" value="${esc(players.join(', '))}" oninput="players=this.value.split(',').map(s=>s.trim()).filter(Boolean)"><button class="primary" onclick="start()" data-sfx="start">START THE AFTER</button><button type="button" class="clock-menu" onclick="clockToggleEnabled()" aria-pressed="${clockEnabled}">${clockEnabled?tr("Timer: 30 sec aan","Timer: 30 sec on"):tr("Timer uit","Timer off")}</button>`}else if(pen){h+=`<div class="card"><strong>PENALTY ${counts[round%players.length]}/2 · ${esc(players[round%players.length])}</strong><h2>${pen[lang]}</h2></div><button class="primary" onclick="next()" data-sfx="done">DONE</button><button onclick="next()" data-sfx="decline">${tr("Weigeren","Decline")}</button>`}else if(round>=deck.length){h+=`${socialMode()?socialWrapup():"<h1>AFTER<br>COMPLETE.</h1>"}<button onclick="start()" data-sfx="start">REPLAY</button><button onclick="playing=false;render()">MENU</button>`}else{h+=`<small>${shownMode(mode)} / ${levels[level]} / ${round+1} of ${deck.length}</small>${clockEnabled&&clockVisible()?clockMarkup():""}<div class="card">`;if(mode===3){h+=`<h2>${deck[round][lang]}</h2>`;if(votes.length<players.length){h+=`<strong>${esc(players[votes.length])}</strong>`;if(!revealed)h+=`<button onclick="revealed=true;render()">${tr('Ik heb de telefoon','I have the phone')}</button>`;else h+=players.map((p,i)=>`<button onclick="votes.push(${i});revealed=false;render()">${esc(p)}</button>`).join('')+`<button onclick="votes.push(-1);revealed=false;render()">SKIP VOTE</button>`}else{h+=players.map((p,i)=>`<p>${esc(p)}: ${votes.filter(v=>v===i).length}</p>`).join('')}}else{h+=`<strong> ${socialMode()?tr('OM DE BEURT','TAKE TURNS'):mode===1?tr('IEDEREEN','EVERYONE'):esc(players[round%players.length])+" · "+(counts[round%players.length]||0)+"/2 penalties"}</strong>`;h+=mode===2&&!revealed?`<h2>${tr('Geef de telefoon door','Pass the phone')}</h2><button onclick="revealed=true;render()" data-sfx="reveal">REVEAL</button>`:`<h2>${deck[round][lang]}</h2>`}h+='</div>';if(mode!==3||votes.length===players.length)h+='<button class="primary" onclick="next()" data-sfx="next">NEXT QUESTION</button>';h+='<button onclick="skip()" data-sfx="penalty">SKIP QUESTION</button><button onclick="playing=false;render()">MENU</button>'}app.innerHTML=h+'<footer>NO PRESSURE. NO JUDGEMENT. JUST VIBES.</footer>';clockBind()}render();/* Play after the original button handler has rendered the next screen. */
+function render(){
+  const view=!playing?'setup':pen?'penalty':round>=deck.length?'finish':mode===3&&votes.length===players.length?'results':'round';
+  const sound=sfxMuted?tr('Geluid uit','Sound off'):tr('Geluid aan','Sound on');
+  let h=`<header class="brandbar"><div class="brand-unit"><span class="mark" aria-hidden="true">A/</span><span>THE<br>AFTERHOURS.</span></div><div class="brand-actions"><button type="button" class="tiny" onclick="toggleLanguage()" aria-label="${tr('Taal: Nederlands','Language: English')}">${lang?'EN':'NL'}</button><button type="button" class="tiny" onclick="toggleSfx()" aria-pressed="${!sfxMuted}">${sound}</button></div></header><section class="screen" data-view="${view}" data-frame="${round}.${+revealed}.${votes.length}">`;
+  const leave=`<button onclick="playing=false;render()" data-sfx="next">${tr('Menu','Menu')}</button>`;
+  if(view==='setup'){
+    h+=`<div class="hero"><span class="overline">${tr('Het nachtspel','The after-dark game')} / 18+</span><h1>THE <strong>AFTERHOURS.</strong></h1><p>Good nights. Bad questions.</p></div><div class="form-stack">
+    <section><div class="field-label">${tr('01  ·  Spelmodus','01  ·  Game mode')}</div><div class="mode-grid">${modes.map((_,i)=>`<button type="button" aria-pressed="${mode===i}" class="${mode===i?'active':''}" onclick="mode=${i};render()">${shownMode(i)}</button>`).join('')}</div>${socialMode()?'<p class="social-hint">'+tr('Om de beurt antwoorden. Passen mag, geen penalty’s.','Take turns answering. Passing is fine, no penalties.')+'</p>':''}</section>
+    <section><div class="field-label">${tr('02  ·  Intensiteit','02  ·  Intensity')}</div><div class="level-grid">${levels.map((l,i)=>`<button type="button" aria-pressed="${level===i}" class="${level===i?'active':''}" onclick="level=${i};render()"><span>0${i+1}</span>${l}</button>`).join('')}</div></section>
+    <div class="form-bottom"><label><span class="field-label">${tr('03  ·  Spelers (komma’s)','03  ·  Players (commas)')}</span><input id="names" value="${esc(players.join(', '))}" oninput="players=this.value.split(',').map(s=>s.trim()).filter(Boolean)"></label><button type="button" onclick="clockToggleEnabled()" aria-pressed="${clockEnabled}">${clockEnabled?tr("Timer: 30 sec","Timer: 30 sec"):tr("Timer uit","Timer off")}</button></div>
+    <button class="primary main-cta" onclick="start()" data-sfx="start">Start the After <span aria-hidden="true">↗</span></button></div>`;
+  }else if(view==='penalty'){
+    h+=`<div class="context"><span class="tag">${shownMode(mode)}</span><small>${levels[level]}</small></div><div class="card penalty-card"><span class="tag">PENALTY ${counts[round%players.length]}/2 · ${esc(players[round%players.length])}</span><h2>${pen[lang]}</h2></div><div class="actions"><button class="primary" onclick="next()" data-sfx="done">${tr('Klaar','Done')}</button><button class="single" onclick="next()" data-sfx="decline">${tr('Weigeren','Decline')}</button></div>`;
+  }else if(view==='finish'){
+    h+=(socialMode()?socialWrapup():`<div class="card finish-card"><span class="tag">${shownMode(mode)}</span><h2>${tr('Dat was de after.','That’s the after.')}</h2><p>${tr('Alle kaarten gespeeld. Nog een rondje?','You played all the cards. One more round?')}</p></div>`)+`<div class="actions"><button class="primary" onclick="start()" data-sfx="start">${tr('Opnieuw spelen','Play again')}</button><div class="single actions-slot">${leave}</div></div>`;
+  }else{
+    h+=`<div class="context"><span class="tag">${shownMode(mode)}</span><small>${levels[level]} · ${round+1}/${deck.length}</small></div>${clockEnabled&&clockVisible()?clockMarkup():''}<article class="card">`;
+    if(mode===3){
+      h+=`<span class="tag">${view==='results'?tr('De uitslag','The results'):tr('Stemronde','Voting')}</span><h2>${deck[round][lang]}</h2>`;
+      if(votes.length<players.length){
+        h+=`<strong>${esc(players[votes.length])}</strong>`;
+        if(!revealed)h+=`<button onclick="revealed=true;render()" data-sfx="next">${tr('Ik heb de telefoon','I have the phone')}</button>`;
+        else h+=`<div class="vote-buttons">${players.map((p,i)=>`<button onclick="votes.push(${i});revealed=false;render()" data-sfx="next">${esc(p)}</button>`).join('')}</div><button onclick="votes.push(-1);revealed=false;render()" data-sfx="next">${tr('Stem overslaan','Skip vote')}</button>`;
+      }else h+=`<ul class="vote-results">${players.map((p,i)=>`<li><span>${esc(p)}</span><b>${votes.filter(v=>v===i).length}</b></li>`).join('')}</ul>`;
+    }else{
+      const who=socialMode()?tr('Om de beurt','Take turns'):mode===1?tr('Iedereen','Everyone'):esc(players[round%players.length])+' · '+(counts[round%players.length]||0)+'/2 penalties';
+      h+=`<span class="tag">${who}</span>`;
+      h+=mode===2&&!revealed?`<h2>${tr('Geef de telefoon door','Pass the phone')}</h2><button onclick="revealed=true;render()" data-sfx="reveal">${tr('Toon vraag','Reveal')}</button>`:`<h2>${deck[round][lang]}</h2>`;
+    }
+    h+='</article><div class="actions">';
+    if(mode!==3||votes.length===players.length)h+=`<button class="primary" onclick="next()" data-sfx="next">${tr('Volgende vraag','Next question')}</button>`;
+    h+=`<button onclick="skip()" data-sfx="penalty">${tr('Sla over','Skip question')}</button>${leave}</div>`;
+  }
+  app.innerHTML=h+'</section><footer>NO PRESSURE. NO JUDGEMENT. JUST VIBES.</footer>';
+  clockBind();
+}
+render();
+/* Transform/opacity only: no layout recalculation per animation frame. */
 (()=>{
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let frame=0,activeEffect=null,lastBurst=null;
-  const motion=(el,keys,options)=>{
-    if(!el||typeof el.animate!=='function')return null;
-    return el.animate(keys,options);
-  };
+  let frame=0,activeEffect=null;
   document.addEventListener('click',e=>{
-    const button=e.target.closest?.('#app button');
-    if(!button||button.disabled||reduced.matches)return;
-    const rect=button.getBoundingClientRect();
-    const cx=e.detail?e.clientX:rect.left+rect.width/2;
-    const cy=e.detail?e.clientY:rect.top+rect.height/2;
-    const previousCard=app.querySelector('.card');
-    const cue=button.dataset.sfx||'';
-    const oldAction=button.getAttribute('onclick')||'';
-    const oldLabel=button.textContent;
-    cancelAnimationFrame(frame);
-    frame=requestAnimationFrame(()=>{
+    const button=e.target.closest?.('#app button');if(!button||button.disabled||reduced.matches)return;
+    const prev=app.querySelector('.screen'),view=prev?.dataset.view,key=prev?.dataset.frame;
+    const act=button.getAttribute('onclick');
+    cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
       if(reduced.matches)return;
-      lastBurst?.remove();
-      const burst=document.createElement('span');
-      burst.className='afterhours-burst';burst.setAttribute('aria-hidden','true');
-      burst.style.left=cx+'px';burst.style.top=cy+'px';
-      const count=cue==='start'||cue==='reveal'?9:5;
-      for(let i=0;i<count;i++){
-        const p=document.createElement('span');
-        p.className='afterhours-spark';p.textContent=i%3?'✦':'✧';burst.append(p);
-        const angle=i*2*Math.PI/count+.34;
-        const radius=(count===9?49:29)+(i%3)*9;
-        motion(p,[
-          {opacity:0,transform:'translate(-50%,-50%) scale(.3)'},
-          {opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.18},
-          {opacity:0,transform:`translate(calc(-50% + ${Math.cos(angle)*radius}px),calc(-50% + ${Math.sin(angle)*radius}px)) rotate(${(i-3)*34}deg) scale(.45)`}
-        ],{duration:570,easing:'cubic-bezier(.15,.55,.3,1)',fill:'both'});
+      const nextScreen=app.querySelector('.screen');
+      let target, motion;
+      if(nextScreen?.dataset.view!==view||nextScreen?.dataset.frame!==key){
+        target=nextScreen.querySelector('.hero,.card')||nextScreen;
+        motion=[{opacity:.35,transform:'translate3d(0,9px,-15px) rotateX(-4deg)'},{opacity:1,transform:'none'}];
+      }else{
+        target=button.isConnected?button:[...app.querySelectorAll('button')].find(x=>x.getAttribute('onclick')===act);
+        motion=[{transform:'scale(.978)'},{transform:'none'}];
       }
-      document.body.append(burst);lastBurst=burst;
-      setTimeout(()=>{burst.remove();if(lastBurst===burst)lastBurst=null},600);
-      const card=app.querySelector('.card');
-      const menu=[...app.querySelectorAll('button')].find(x=>x.textContent===oldLabel);
-      if(activeEffect)activeEffect.cancel();
-      const keyframes=cue==='penalty'&&app.textContent.includes('PENALTY')?[
-        {opacity:.55,transform:'translateZ(-32px) rotateZ(-5deg)'},
-        {opacity:1,transform:'translateZ(9px) rotateZ(4deg)',offset:.43},
-        {transform:'rotateZ(-1.5deg)',offset:.7},
-        {transform:'none'}
-      ]:[
-        {opacity:.45,transform:'translateY(13px) translateZ(-55px) rotateX(-20deg)'},
-        {opacity:1,transform:'translateY(-3px) translateZ(8px) rotateX(3deg)',offset:.72},
-        {opacity:1,transform:'none'}
-      ];
-      if(card&&card!==previousCard) activeEffect=motion(card,keyframes,{duration:460,easing:'cubic-bezier(.17,.8,.24,1)'});
-      else if(oldAction.includes('playing=false'))activeEffect=motion(app.querySelector('h1'),keyframes,{duration:390,easing:'ease-out'});
-      else activeEffect=motion(button.isConnected?button:menu||app.querySelector('.top'),[
-        {transform:'translateY(3px) scale(.95)'},{transform:'translateY(-2px) scale(1.025)'},{transform:'none'}
-      ],{duration:270,easing:'ease-out'});
+      activeEffect?.cancel();
+      if(target?.animate)activeEffect=target.animate(motion,{duration:220,easing:'cubic-bezier(.22,.79,.27,1)'});
     });
   },true);
 })();
