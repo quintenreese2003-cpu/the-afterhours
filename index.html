@@ -67,7 +67,13 @@ h1,h2,p{margin:0}
 footer{color:var(--muted);font-size:10px;letter-spacing:.07em;margin-top:19px;text-align:center}
 @media(min-width:650px){body{padding:0 24px}#app{padding-top:27px}.hero h1{font-size:65px}.mode-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
-.actions-slot button{width:100%}</style><main id="app"></main><script>
+.actions-slot button{width:100%}
+.pass-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pass-grid button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:10px 12px;font-size:13px;white-space:normal;line-height:1.15}
+.pass-grid button small{color:#e0c3b4;font-size:11px;line-height:1.25;font-weight:400}
+.pass-pick{margin-top:12px}
+.pass-pick button{min-height:44px}
+</style><main id="app"></main><script>
 let sfxMuted=false,sfxContext=null,sfxBus=null;
 try{sfxMuted=localStorage.getItem('afterhours-muted')==='1'}catch{}
 function sfxPlay(cue){
@@ -132,7 +138,7 @@ document.addEventListener('click',e=>{
   if(!button||button.disabled)return;
   let cue=button.dataset.sfx;
   if(cue==='start'&&players.length<2)return;
-  if(cue==='penalty'&&((counts[round%players.length]||0)>=2||mode===1||mode===3||socialMode()))cue='next';
+  if(cue==='penalty'&&((counts[activePlayer()]||0)>=2||mode===1||mode===3||socialMode()))cue='next';
   sfxPlay(cue);
 },true);
 const Q=[[
@@ -192,7 +198,7 @@ const V=[['Wie organiseert de beste after?','Who hosts the best after?'],['Wie h
 ]
 ];
 const socialMode=()=>mode>=4&&mode<=5;
-const shownMode=i=>i===4?tr('Elkaar leren kennen','Get to know each other'):i===5?tr('Goede vrienden','Good friends'):modes[i];
+const shownMode=i=>i===2?tr('Doorgeven','Pass it'):i===4?tr('Elkaar leren kennen','Get to know each other'):i===5?tr('Goede vrienden','Good friends'):modes[i];
 function makeSocialDeck(which,intensity){
   const pool=SOCIAL_DECKS[which];
   if(intensity===0)return shuffle(pool[0]);
@@ -208,7 +214,83 @@ function socialWrapup(){
   ];
   return '<div class="card social-summary"><strong>'+tr('LAATSTE KAART','LAST CARD')+'</strong><h2>'+tr('Wat neem je mee?','What will you take away?')+'</h2><p>'+tr('Kies één ding. Je hoeft niks in te vullen.','Choose one thing. No need to type anything.')+'</p>'+titles.map(([name],i)=>'<button type="button" class="'+(socialTakeaway===i?'active':'')+'" aria-pressed="'+(socialTakeaway===i)+'" onclick="chooseSocialTakeaway('+i+')">'+name+'</button>').join('')+(socialTakeaway<0?'':'<p class="social-prompt" aria-live="polite">'+titles[socialTakeaway][1]+'</p>')+'</div>';
 }
-let counts={},pen=null;const penalties=[[ ["Vertel een gênant feitje.","Share an embarrassing fact."],["Doe je slechtste dansmove.","Show your worst dance move."] ],[["Geef een compliment.","Give a compliment."],["Verzin een openingszin.","Invent a pickup line."]],[["Vertel een gênant dateverhaal.","Share an awkward dating story."],["Doe je beste flirtpoging zonder aanraking.","Show your best flirting skills without touching."]],[["Beschrijf je ideale romantische nacht.","Describe your ideal romantic night."],["Doe je beste verleidelijke blik.","Show your best seductive look."]],[["Beken een onschuldige leugen.","Confess a harmless lie."],["Geef jezelf een datingreview.","Give yourself a dating review."]]];function skip(){let i=round%players.length;if(mode===1||mode===3||socialMode()||(counts[i]||0)>=2){next();return}counts[i]=(counts[i]||0)+1;pen=penalties[level][Math.floor(Math.random()*2)];render()}let lang=0,mode=0,level=2,players=['Speler 1','Speler 2'],round=0,deck=[],votes=[],revealed=false,playing=false;const app=document.querySelector('#app'),tr=(a,b)=>lang?b:a,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}function start(){if(players.length<2)return;clockReset();socialTakeaway=-1;deck=socialMode()?makeSocialDeck(mode-4,level):shuffle(mode===3?V:Q[level]);round=0;counts={};pen=null;votes=[];revealed=false;playing=true;render()}function next(){pen=null;round++;votes=[];revealed=false;render()}function toggleLanguage(){lang=1-lang;document.documentElement.lang=lang?"en":"nl";render()}/* The golden hourglass: no automatic penalty when time is up. */
+const PASS_THEMES=['Out of the box','Spicy','Brutal','Air Bender'];
+const PASS_CARDS=[
+[
+["Je krijgt een waarschuwing op je voorhoofd. Wat staat erop?","You come with a warning label on your forehead. What does it say?"],
+["Wie hier zou per ongeluk beroemd worden en waarmee? Geef diegene hierna de telefoon.","Who here would get famous by accident, and for what? Pass them the phone next."],
+["Je moet de rest van de avond één belachelijk alias gebruiken. Welke kies je?","You need one ridiculous alias for the rest of the night. What is it?"],
+["Je zoekgeschiedenis wordt een bioscoopfilm. Hoe heet die?","Your search history becomes a movie. What is it called?"],
+["Welke nutteloze vaardigheid zou jij op je cv zetten als niemand je kon checken?","What useless skill would you put on your résumé if nobody could fact-check you?"],
+["Welk voorwerp in deze kamer verdient een eigen fanclub? Verdedig je keuze.","Which object in this room deserves a fan club? Defend your choice."],
+["Wie hier zou met een volledig verzonnen beroep tóch worden aangenomen? Geef diegene hierna de telefoon.","Who here could get hired for a completely made-up profession? Pass them the phone next."],
+["Je mag één geluid afspelen als je ooit nog te laat binnenkomt. Welk geluid kies je?","You can play one sound whenever you arrive late. What sound do you pick?"],
+["Welke alledaagse taak zou jij veranderen in een olympische sport?","What everyday task would you turn into an Olympic sport?"],
+["Je moet een restaurant beginnen met maar één ingrediënt. Hoe heet je zaak?","You have to open a restaurant with just one ingredient. What do you call it?"]
+],
+[
+["Wat is iets kleins dat iemand doet waardoor jij meteen afgeleid bent?","What tiny thing can someone do that instantly distracts you?"],
+["Wat is de slechtste openingszin waar je tóch voor zou vallen?","What terrible pickup line would still work on you?"],
+["Wat is jouw grootste flirtblunder? Geen namen nodig.","What is your biggest flirting fail? No names needed."],
+["Wat is iets heel normaals dat jij onverklaarbaar aantrekkelijk vindt?","What completely normal thing do you find inexplicably attractive?"],
+["Welke emoji verraadt bij jou dat het niet meer alleen gezellig is?","Which emoji gives away that you are not just being friendly?"],
+["Wat heeft iemand ooit gezegd waardoor je direct dacht: dit blijft niet bij één date?","What did someone once say that made you think there would definitely be a second date?"],
+["Wat is spannender: de eerste kus of de stilte vlak ervoor?","What is more exciting: the first kiss or the silence right before it?"],
+["Wat is jouw slechtst verborgen teken dat je een crush hebt?","What is your worst-kept tell when you have a crush?"],
+["Welke red flag heb je ooit veel te lang aangezien voor charme?","What red flag did you mistake for charm for way too long?"],
+["Welke flirt geef je een 10: iemand die je uitdaagt of iemand die je meteen doorheeft?","What is a 10 out of 10 flirt: someone who challenges you or someone who sees right through you?"]
+],
+[
+["Wat is de slapste smoes die je ooit gebruikte om weg te komen?","What is the weakest excuse you have ever used to leave?"],
+["Wat doe jij dat je bij iemand anders meteen irritant zou vinden?","What do you do that would immediately annoy you if someone else did it?"],
+["Wat is jouw meest onterechte zelfvertrouwen?","What are you most unjustifiably confident about?"],
+["Wie hier zegt het vaakst ‘ik ben onderweg’ vanuit bed? Geef diegene hierna de telefoon.","Who here is most likely to say ‘I’m on my way’ from bed? Pass them the phone next."],
+["Welke mening verkondig je alleen als niemand om een bron vraagt?","What opinion do you announce only when nobody asks for a source?"],
+["Op welke kleine leugen ben je ooit het hardst betrapt?","What harmless little lie did you get called out on the hardest?"],
+["Bij welk verhaal over jezelf laat je altijd het gênantste detail weg?","What story about yourself do you always tell without the most embarrassing detail?"],
+["Wat zou je beste vriend roasten aan jouw versie van ‘ik heb mijn leven op orde’?","What would your best friend roast about your version of ‘I have my life together’?"],
+["Wie hier kan het langst praten zonder antwoord te geven? Geef diegene hierna de telefoon.","Who here can talk the longest without answering the question? Pass them the phone next."],
+["Welke slechte gewoonte verdedig je alsof je ervoor wordt betaald?","What bad habit do you defend like you are getting paid for it?"]
+],
+[
+["Je laatste drie emoji’s moeten jouw rechtszaak verdedigen. Wat is hun pleidooi?","Your last three emojis have to defend you in court. What is their argument?"],
+["Een meeuw steelt iets van je en laat een visitekaartje achter. Wat heeft hij gejat en hoe heet zijn bedrijf?","A seagull steals from you and leaves a business card. What did it take and what is its company called?"],
+["Wie hier zou een cult beginnen rond een tosti? Geef diegene hierna de telefoon.","Who here would start a cult around a grilled cheese? Pass them the phone next."],
+["Je date verandert bij elk compliment in een ander meubelstuk. Welke complimenten geef je nog?","Your date turns into a different piece of furniture whenever you compliment them. What do you say next?"],
+["Je moet uitleggen aan een alien waarom je nachtsnacks om drie uur beter smaken. Wat zeg je?","Explain to an alien why snacks taste better at three in the morning. What do you say?"],
+["Je krijgt een dubbelganger die één deel van je leven overneemt. Welk deel mag die absoluut niet hebben?","A clone takes over one part of your life. Which part can they absolutely not have?"],
+["Wat is de meest verdachte zin die je kunt zeggen terwijl je boodschappen doet?","What is the most suspicious thing you could say while grocery shopping?"],
+["Je gedachten krijgen een lachband. Op welk moment van vandaag zou die het hardst afgaan?","Your thoughts get a laugh track. When today would it have been loudest?"],
+["Je moet één persoon hier kiezen als advocaat in een ruzie met een sprekende duif. Geef diegene hierna de telefoon.","Pick someone here to defend you in an argument with a talking pigeon. Pass them the phone next."],
+["Wat is de raarste feestregel die werkt zolang iedereen bloedserieus doet?","What is the weirdest party rule that works as long as everyone takes it seriously?"]
+]
+]
+;
+const themeDescriptions=[['Rare situaties, slimme antwoorden.','Weird scenarios, clever answers.'],['Flirten, crushes en blunders.','Flirting, crushes and fails.'],['Scherpe vragen, eerlijke antwoorden.','Sharp questions, honest answers.'],['Alles door elkaar, plus de gekste kaarten.','Everything mixed, plus the wildest cards.']];
+let passTheme=0,passHolder=0,passPicking=false;
+function makePassDeck(){
+  const grouped=PASS_CARDS.map((cards,theme)=>shuffle(cards.map(pair=>({pair,theme}))));
+  if(passTheme!==3)return grouped[passTheme];
+  const mixed=[];
+  for(let i=0;i<grouped[0].length;i++){
+    const batch=shuffle(grouped.map(cards=>cards[i]));
+    if(mixed.length&&batch[0].theme===mixed[mixed.length-1].theme)batch.push(batch.shift());
+    mixed.push(...batch);
+  }
+  return mixed;
+}
+function activePlayer(){return mode===2?passHolder:round%players.length}
+function passChoice(){
+  if(mode!==2||!playing||!revealed||round>=deck.length)return;
+  pen=null;
+  if(round===deck.length-1){next();return}
+  passPicking=true;render();
+}
+function passTo(i){
+  if(mode!==2||!playing||!passPicking||!Number.isInteger(i)||i<0||i>=players.length||i===passHolder)return;
+  passHolder=i;next();
+}
+let counts={},pen=null;const penalties=[[ ["Vertel een gênant feitje.","Share an embarrassing fact."],["Doe je slechtste dansmove.","Show your worst dance move."] ],[["Geef een compliment.","Give a compliment."],["Verzin een openingszin.","Invent a pickup line."]],[["Vertel een gênant dateverhaal.","Share an awkward dating story."],["Doe je beste flirtpoging zonder aanraking.","Show your best flirting skills without touching."]],[["Beschrijf je ideale romantische nacht.","Describe your ideal romantic night."],["Doe je beste verleidelijke blik.","Show your best seductive look."]],[["Beken een onschuldige leugen.","Confess a harmless lie."],["Geef jezelf een datingreview.","Give yourself a dating review."]]];function skip(){let i=activePlayer();if(mode===2&&(!revealed||passPicking))return;if(mode===1||mode===3||socialMode()||(counts[i]||0)>=2){mode===2?passChoice():next();return}counts[i]=(counts[i]||0)+1;pen=penalties[mode===2?0:level][Math.floor(Math.random()*2)];render()}let lang=0,mode=2,level=2,players=['Speler 1','Speler 2'],round=0,deck=[],votes=[],revealed=false,playing=false;const app=document.querySelector('#app'),tr=(a,b)=>lang?b:a,esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}function start(){if(players.length<2)return;clockReset();socialTakeaway=-1;deck=mode===2?makePassDeck():socialMode()?makeSocialDeck(mode-4,level):shuffle(mode===3?V:Q[level]);passHolder=0;passPicking=false;round=0;counts={};pen=null;votes=[];revealed=false;playing=true;render()}function next(){pen=null;passPicking=false;round++;votes=[];revealed=false;render()}function toggleLanguage(){lang=1-lang;document.documentElement.lang=lang?"en":"nl";render()}/* The golden hourglass: no automatic penalty when time is up. */
 let clockEnabled=true,clockRound=-1,clockDeadline=0,clockLeft=30000,clockPaused=false,clockExpired=false,clockLast=-1,clockJob=null,clockFastAt=0;
 try{clockEnabled=localStorage.getItem('afterhours-clock')!=='0'}catch{}
 function clockReset(){
@@ -220,7 +302,7 @@ function clockToggleEnabled(){
   try{localStorage.setItem('afterhours-clock',clockEnabled?'1':'0')}catch{}
   clockReset();render();
 }
-function clockVisible(){return playing&&!pen&&round<deck.length&&(mode!==2||revealed)&&(mode!==3||votes.length<players.length)}
+function clockVisible(){return playing&&!pen&&round<deck.length&&(mode!==2||(revealed&&!passPicking))&&(mode!==3||votes.length<players.length)}
 function clockMarkup(){
   return '<section class="gold-clock" aria-label="'+tr('Gouden zandloper','Golden hourglass')+'"><div class="gold-clock-ring" role="timer"><span data-clock-number>30</span></div><div class="gold-clock-copy"><strong>'+tr('GOUDEN ZANDLOPER','GOLDEN HOURGLASS')+'</strong><span data-clock-message aria-live="polite"></span></div><button type="button" class="gold-clock-toggle" onclick="clockTogglePause()">'+tr('Pauze','Pause')+'</button></section>';
 }
@@ -253,7 +335,7 @@ function clockPaint(initial){
 }
 function clockBind(){
   if(!clockEnabled||!clockVisible()){
-    if(!playing||pen||round>=deck.length)clockReset();
+    if(!playing||pen||passPicking||round>=deck.length)clockReset();
     else{clearInterval(clockJob);clockJob=null;}
     return;
   }
@@ -267,23 +349,29 @@ function clockTogglePause(){
   else{clockLeft=Math.max(0,clockDeadline-performance.now());clockPaused=true;clearInterval(clockJob);clockJob=null;clockPaint(true);}
 }
 function render(){
-  const view=!playing?'setup':pen?'penalty':round>=deck.length?'finish':mode===3&&votes.length===players.length?'results':'round';
+  const view=!playing?'setup':pen?'penalty':round>=deck.length?'finish':passPicking&&mode===2?'handoff':mode===3&&votes.length===players.length?'results':'round';
+  const category=mode===2?PASS_THEMES[passTheme]:levels[level];
   const sound=sfxMuted?tr('Geluid uit','Sound off'):tr('Geluid aan','Sound on');
   let h=`<header class="brandbar"><div class="brand-unit"><span class="mark" aria-hidden="true">A/</span><span>THE<br>AFTERHOURS.</span></div><div class="brand-actions"><button type="button" class="tiny" onclick="toggleLanguage()" aria-label="${tr('Taal: Nederlands','Language: English')}">${lang?'EN':'NL'}</button><button type="button" class="tiny" onclick="toggleSfx()" aria-pressed="${!sfxMuted}">${sound}</button></div></header><section class="screen" data-view="${view}" data-frame="${round}.${+revealed}.${votes.length}">`;
   const leave=`<button onclick="playing=false;render()" data-sfx="next">${tr('Menu','Menu')}</button>`;
   if(view==='setup'){
     h+=`<div class="hero"><span class="overline">${tr('Het nachtspel','The after-dark game')} / 18+</span><h1>THE <strong>AFTERHOURS.</strong></h1><p>Good nights. Bad questions.</p></div><div class="form-stack">
-    <section><div class="field-label">${tr('01  ·  Spelmodus','01  ·  Game mode')}</div><div class="mode-grid">${modes.map((_,i)=>`<button type="button" aria-pressed="${mode===i}" class="${mode===i?'active':''}" onclick="mode=${i};render()">${shownMode(i)}</button>`).join('')}</div>${socialMode()?'<p class="social-hint">'+tr('Om de beurt antwoorden. Passen mag, geen penalty’s.','Take turns answering. Passing is fine, no penalties.')+'</p>':''}</section>
-    <section><div class="field-label">${tr('02  ·  Intensiteit','02  ·  Intensity')}</div><div class="level-grid">${levels.map((l,i)=>`<button type="button" aria-pressed="${level===i}" class="${level===i?'active':''}" onclick="level=${i};render()"><span>0${i+1}</span>${l}</button>`).join('')}</div></section>
+    <section><div class="field-label">${tr('01  ·  Spelmodus','01  ·  Game mode')}</div><div class="mode-grid">${[2,0,1,3,4,5].map(i=>`<button type="button" aria-pressed="${mode===i}" class="${mode===i?'active':''}" onclick="mode=${i};render()">${shownMode(i)}</button>`).join('')}</div>${socialMode()?'<p class="social-hint">'+tr('Om de beurt antwoorden. Passen mag, geen penalty’s.','Take turns answering. Passing is fine, no penalties.')+'</p>':''}</section>
+    ${mode===2?`<section><div class="field-label">${tr('02  ·  Kaartthema','02  ·  Card theme')}</div><div class="mode-grid pass-grid">${PASS_THEMES.map((name,i)=>`<button type="button" aria-pressed="${passTheme===i}" class="${passTheme===i?'active':''}" onclick="passTheme=${i};render()"><strong>${name}</strong><small>${themeDescriptions[i][lang]}</small></button>`).join('')}</div><p class="social-hint">${tr('Beantwoord je kaart, kies iemand en geef diegene de telefoon.','Answer your card, pick someone and pass them the phone.')}</p></section>`:`<section><div class="field-label">${tr('02  ·  Intensiteit','02  ·  Intensity')}</div><div class="level-grid">${levels.map((l,i)=>`<button type="button" aria-pressed="${level===i}" class="${level===i?'active':''}" onclick="level=${i};render()"><span>0${i+1}</span>${l}</button>`).join('')}</div></section>`}
     <div class="form-bottom"><label><span class="field-label">${tr('03  ·  Spelers (komma’s)','03  ·  Players (commas)')}</span><input id="names" value="${esc(players.join(', '))}" oninput="players=this.value.split(',').map(s=>s.trim()).filter(Boolean)"></label><button type="button" onclick="clockToggleEnabled()" aria-pressed="${clockEnabled}">${clockEnabled?tr("Timer: 30 sec","Timer: 30 sec"):tr("Timer uit","Timer off")}</button></div>
     <button class="primary main-cta" onclick="start()" data-sfx="start">Start the After <span aria-hidden="true">↗</span></button></div>`;
   }else if(view==='penalty'){
-    h+=`<div class="context"><span class="tag">${shownMode(mode)}</span><small>${levels[level]}</small></div><div class="card penalty-card"><span class="tag">PENALTY ${counts[round%players.length]}/2 · ${esc(players[round%players.length])}</span><h2>${pen[lang]}</h2></div><div class="actions"><button class="primary" onclick="next()" data-sfx="done">${tr('Klaar','Done')}</button><button class="single" onclick="next()" data-sfx="decline">${tr('Weigeren','Decline')}</button></div>`;
+    h+=`<div class="context"><span class="tag">${shownMode(mode)}</span><small>${category}</small></div><div class="card penalty-card"><span class="tag">PENALTY ${counts[activePlayer()]}/2 · ${esc(players[activePlayer()])}</span><h2>${pen[lang]}</h2></div><div class="actions"><button class="primary" onclick="${mode===2?'passChoice()':'next()'}" data-sfx="done">${tr('Klaar','Done')}</button><button class="single" onclick="${mode===2?'passChoice()':'next()'}" data-sfx="decline">${tr('Weigeren','Decline')}</button></div>`;
+  }else if(view==='handoff'){
+    h+=`<div class="context"><span class="tag">${shownMode(mode)}</span><small>${category} · ${round+1}/${deck.length}</small></div><article class="card"><span class="tag">${tr('Volgende speler','Next player')}</span><h2>${tr('Aan wie geef je ’m door?','Who gets the phone next?')}</h2><div class="vote-buttons pass-pick">${players.map((p,i)=>i===passHolder?'':`<button onclick="passTo(${i})" data-sfx="next">${esc(p)}</button>`).join('')}</div></article><div class="actions">${leave}</div>`;
   }else if(view==='finish'){
     h+=(socialMode()?socialWrapup():`<div class="card finish-card"><span class="tag">${shownMode(mode)}</span><h2>${tr('Dat was de after.','That’s the after.')}</h2><p>${tr('Alle kaarten gespeeld. Nog een rondje?','You played all the cards. One more round?')}</p></div>`)+`<div class="actions"><button class="primary" onclick="start()" data-sfx="start">${tr('Opnieuw spelen','Play again')}</button><div class="single actions-slot">${leave}</div></div>`;
   }else{
-    h+=`<div class="context"><span class="tag">${shownMode(mode)}</span><small>${levels[level]} · ${round+1}/${deck.length}</small></div>${clockEnabled&&clockVisible()?clockMarkup():''}<article class="card">`;
-    if(mode===3){
+    h+=`<div class="context"><span class="tag">${shownMode(mode)}</span><small>${category} · ${round+1}/${deck.length}</small></div>${clockEnabled&&clockVisible()?clockMarkup():''}<article class="card">`;
+    if(mode===2){
+      const p=esc(players[passHolder]);
+      h+=revealed?`<span class="tag">${p} · ${counts[passHolder]||0}/2 penalties · ${PASS_THEMES[deck[round].theme]}</span><h2>${deck[round].pair[lang]}</h2>`:`<span class="tag">${tr('Telefoon doorgeven','Pass the phone')}</span><h2>${tr('Geef ’m aan','Pass it to')} ${p}</h2><button class="primary" onclick="revealed=true;render()" data-sfx="reveal">${tr('Ik heb ’m. Toon mijn kaart','I have it. Show my card')}</button>`;
+    }else if(mode===3){
       h+=`<span class="tag">${view==='results'?tr('De uitslag','The results'):tr('Stemronde','Voting')}</span><h2>${deck[round][lang]}</h2>`;
       if(votes.length<players.length){
         h+=`<strong>${esc(players[votes.length])}</strong>`;
@@ -293,11 +381,13 @@ function render(){
     }else{
       const who=socialMode()?tr('Om de beurt','Take turns'):mode===1?tr('Iedereen','Everyone'):esc(players[round%players.length])+' · '+(counts[round%players.length]||0)+'/2 penalties';
       h+=`<span class="tag">${who}</span>`;
-      h+=mode===2&&!revealed?`<h2>${tr('Geef de telefoon door','Pass the phone')}</h2><button onclick="revealed=true;render()" data-sfx="reveal">${tr('Toon vraag','Reveal')}</button>`:`<h2>${deck[round][lang]}</h2>`;
+      h+=`<h2>${deck[round][lang]}</h2>`;
     }
     h+='</article><div class="actions">';
-    if(mode!==3||votes.length===players.length)h+=`<button class="primary" onclick="next()" data-sfx="next">${tr('Volgende vraag','Next question')}</button>`;
-    h+=`<button onclick="skip()" data-sfx="penalty">${tr('Sla over','Skip question')}</button>${leave}</div>`;
+    if(mode===2&&revealed)h+=`<button class="primary" onclick="passChoice()" data-sfx="next">${round+1<deck.length?tr('Kies wie ’m krijgt','Pick who gets it'):tr('Rond af','Finish')}</button>`;
+    else if(mode!==2&&(mode!==3||votes.length===players.length))h+=`<button class="primary" onclick="next()" data-sfx="next">${tr('Volgende vraag','Next question')}</button>`;
+    if(mode!==2||revealed)h+=`<button onclick="skip()" data-sfx="penalty">${tr('Sla over','Skip question')}</button>`;
+    h+=leave+'</div>';
   }
   app.innerHTML=h+'</section><footer>NO PRESSURE. NO JUDGEMENT. JUST VIBES.</footer>';
   clockBind();
