@@ -1,30 +1,39 @@
-<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>The Afterhours.</title><style>*{box-sizing:border-box}body{background:#0b0b0b;color:#eee;font:16px system-ui;margin:auto;max-width:520px;padding:24px}h1{font-size:48px;line-height:.95;letter-spacing:-3px;margin:32px 0 12px}small,label{color:#aaa;letter-spacing:1px}button,input,select{font:inherit;border:1px solid #444;border-radius:12px;padding:15px;background:#202020;color:white;width:100%;margin:5px 0}button{cursor:pointer}button.active,.primary{background:#dfff55;color:#111;font-weight:800;border-color:#dfff55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{border:1px solid var(--accent,#dfff55);border-radius:24px;padding:24px;min-height:260px;display:flex;flex-direction:column;justify-content:center;margin:20px 0}h2{font-size:30px}strong{color:var(--accent,#dfff55)}.top{display:flex;justify-content:space-between;align-items:center}.top button{width:auto}footer{color:#888;text-align:center;font-size:12px;margin-top:24px}.sfx-toggle{padding:10px 12px;font-size:13px;white-space:nowrap} .top{gap:7px}/* Neon afterparty theme. Gameplay and sound stay in the original script. */
-:root{color-scheme:dark;--neon-pink:#ff8ad9;--neon-cyan:#77e9ff;--neon-lilac:#c9b2ff;background:#120a28}
-html{min-height:100%;background:
- radial-gradient(ellipse at 2% 2%,#712769 0%,transparent 53%),
- radial-gradient(ellipse at 98% 20%,#2c3c92 0%,transparent 62%),
- radial-gradient(ellipse at 70% 100%,#502185 0%,transparent 65%),#120a28}
-body{background:transparent;color:#fff4ff;min-height:100vh;min-height:100svh;padding:clamp(16px,5vw,25px);padding-top:max(clamp(16px,5vw,25px),env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
-#app{background:linear-gradient(155deg,#1d1239f5,#20123af5 55%,#26164df5);border:1px solid #8767b7;border-radius:26px;padding:clamp(13px,4vw,25px);box-shadow:0 20px 55px #0903178c,inset 0 1px 0 #f4c0ff32}
-.top{border-bottom:1px solid #745392;padding-bottom:9px}
-.top strong{color:var(--neon-cyan);font-size:13px;font-weight:850;letter-spacing:.08em}
-.top button{color:#fff3ff;background:#382354;border-color:#8865b4;padding:9px 11px;min-height:42px}
-h1{font-size:clamp(31px,9vw,54px);line-height:1;letter-spacing:-.055em;margin:28px 0 13px;color:#fff6ff}
-h1 strong{color:#ff9bdc;background:linear-gradient(105deg,#ff9bdc 6%,#d1b3ff 52%,#82eeff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-h1+p{color:var(--neon-cyan);font-size:12px;letter-spacing:.12em;font-weight:750;margin:0 0 25px}
-label,small{color:#e4cef6;font-weight:750}
-button,input,select{color:#fff4ff;background:#352052;border-color:#8566ac}
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-capable" content="yes"><title>The Afterhours.</title><style>*{box-sizing:border-box}body{background:#0b0b0b;color:#eee;font:16px system-ui;margin:auto;max-width:520px;padding:24px}h1{font-size:48px;line-height:.95;letter-spacing:-3px;margin:32px 0 12px}small,label{color:#aaa;letter-spacing:1px}button,input,select{font:inherit;border:1px solid #444;border-radius:12px;padding:15px;background:#202020;color:white;width:100%;margin:5px 0}button{cursor:pointer}button.active,.primary{background:#dfff55;color:#111;font-weight:800;border-color:#dfff55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.card{border:1px solid var(--accent,#dfff55);border-radius:24px;padding:24px;min-height:260px;display:flex;flex-direction:column;justify-content:center;margin:20px 0}h2{font-size:30px}strong{color:var(--accent,#dfff55)}.top{display:flex;justify-content:space-between;align-items:center}.top button{width:auto}footer{color:#888;text-align:center;font-size:12px;margin-top:24px}.sfx-toggle{padding:10px 12px;font-size:13px;white-space:nowrap} .top{gap:7px}/* Gilded Christmas edition */
+:root{color-scheme:dark;--xmas-gold:#f6d582;--xmas-cream:#fff3d4;--xmas-red:#8c2635;background:#0c1c15}
+html{min-height:100%;background-color:#0c1c15;background-image:
+ radial-gradient(ellipse at 10% 12%,rgba(144,48,55,.62) 0%,transparent 53%),
+ radial-gradient(ellipse at 90% 20%,rgba(48,102,71,.75) 0%,transparent 65%)}
+body{background:transparent;color:#fff4db;min-height:100vh;min-height:100svh;padding:clamp(16px,5vw,25px);padding-top:max(clamp(16px,5vw,25px),env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#app{background-color:#182a1f;background-image:linear-gradient(155deg,#241a19,#15291e 44%,#1d3524);border:1px solid #b88944;border-radius:26px;padding:clamp(13px,4vw,25px);box-shadow:0 20px 55px #040c08aa,inset 0 0 28px #e6b96a12}
+#app::before{content:"";display:block;width:100%;height:13px;margin:0 auto 8px;pointer-events:none;background:
+ radial-gradient(circle at 8% 55%,#fff5b4 0 2px,#e6a544 3px,transparent 7px),
+ radial-gradient(circle at 23% 60%,#ffb3a5 0 2px,#e65359 3px,transparent 7px),
+ radial-gradient(circle at 38% 55%,#fff5b4 0 2px,#e6a544 3px,transparent 7px),
+ radial-gradient(circle at 50% 70%,#fff7c0 0 2px,#f6bd5d 3px,transparent 8px),
+ radial-gradient(circle at 62% 55%,#fff5b4 0 2px,#e6a544 3px,transparent 7px),
+ radial-gradient(circle at 77% 60%,#ffb3a5 0 2px,#e65359 3px,transparent 7px),
+ radial-gradient(circle at 92% 55%,#fff5b4 0 2px,#e6a544 3px,transparent 7px)}
+.top{border-bottom:1px solid #8b693a;padding-bottom:9px}
+.top strong{color:var(--xmas-gold);font-size:13px;font-weight:850;letter-spacing:.08em}
+.top button{color:var(--xmas-cream);background:#263b2b;border-color:#947344;padding:9px 10px;min-height:42px}
+h1{font-size:clamp(30px,8.7vw,54px);line-height:1;letter-spacing:-.055em;margin:28px 0 13px;color:var(--xmas-cream)}
+h1 strong{color:#f6d582;background:linear-gradient(108deg,#dd9c47 0%,#fff0af 45%,#e1ac55 74%,#f8db88 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h1+p{color:var(--xmas-gold);font-size:12px;letter-spacing:.12em;font-weight:750;margin:0 0 25px}
+h1+p::before{content:"✦  ";color:#f5ae9f}
+h1+p::after{content:"  ✦";color:#f5ae9f}
+label,small{color:#fae3b2;font-weight:750}
+button,input,select{color:#fff3db;background:#284031;border-color:#95764b}
 button{transition:filter .15s,transform .15s;min-height:45px}
 button:active{transform:translateY(1px)}
 button:hover{filter:brightness(1.13)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #84ecff;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffe086;outline-offset:2px}
 .grid button{margin:0;min-width:0;padding:12px 4px;overflow-wrap:anywhere}
 .grid{margin:9px 0 14px}
-button.active{background:linear-gradient(110deg,#ff9bdc,#ceafff);border-color:#fac8f2;color:#261437;font-weight:850}
-button.primary{background:linear-gradient(105deg,#ff96dc 0%,#c7abff 52%,#8cf2ff 100%);border-color:#e4b7f4;color:#221336;font-weight:850;box-shadow:0 5px 18px #ee83ff38}
-.card{background:radial-gradient(ellipse at 0% 10%,#572c72,transparent 74%),linear-gradient(140deg,#362054,#281d59);border-width:2px;box-shadow:0 10px 24px #10072380;min-height:220px}
+button.active{background:linear-gradient(110deg,#f9dc89,#d69b49);border-color:#ffe6a2;color:#33200b;font-weight:850}
+button.primary{background:linear-gradient(105deg,#d89a48 0%,#fff0af 49%,#e6b456 100%);border-color:#ffdea0;color:#33200b;font-weight:850;box-shadow:0 5px 18px #eeac5338}
+.card{background-color:#223b29;background-image:linear-gradient(135deg,#47252a,#254632 76%);border:2px solid #c19356;box-shadow:0 10px 24px #100f0780;min-height:220px}
 h2{font-size:clamp(24px,6.6vw,32px);line-height:1.13}
-footer{color:#dfc5ee}
+footer{color:#e1cda8}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 </style><main id="app"></main><script>
 let sfxMuted=false,sfxContext=null,sfxBus=null;
